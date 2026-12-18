@@ -1,6 +1,6 @@
 
 import 'dart:io';
-
+import 'contacts_dao.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
@@ -10,7 +10,10 @@ import 'contacts_table.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [Contacts])
+@DriftDatabase(
+  tables: [Contacts],
+  daos: [ContactsDao],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
