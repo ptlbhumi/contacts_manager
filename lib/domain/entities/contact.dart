@@ -1,4 +1,3 @@
-
 class Contact {
   final int id;
   final String firstName;

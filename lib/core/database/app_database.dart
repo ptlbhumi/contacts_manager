@@ -1,4 +1,3 @@
-
 import 'dart:io';
 import 'contacts_dao.dart';
 import 'package:drift/drift.dart';
@@ -10,10 +9,7 @@ import 'contacts_table.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(
-  tables: [Contacts],
-  daos: [ContactsDao],
-)
+@DriftDatabase(tables: [Contacts], daos: [ContactsDao])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
@@ -25,9 +21,7 @@ LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final directory = await getApplicationDocumentsDirectory();
 
-    final file = File(
-      p.join(directory.path, 'contacts_manager.sqlite'),
-    );
+    final file = File(p.join(directory.path, 'contacts_manager.sqlite'));
 
     return NativeDatabase.createInBackground(file);
   });

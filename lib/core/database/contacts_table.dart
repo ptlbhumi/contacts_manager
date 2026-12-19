@@ -1,4 +1,3 @@
-
 import 'package:drift/drift.dart';
 
 class Contacts extends Table {
@@ -16,12 +15,9 @@ class Contacts extends Table {
 
   TextColumn get image => text().withDefault(const Constant(''))();
 
-  TextColumn get syncStatus =>
-      text().withDefault(const Constant('pending'))();
+  TextColumn get syncStatus => text().withDefault(const Constant('pending'))();
 
-  BoolColumn get isDeleted =>
-      boolean().withDefault(const Constant(false))();
+  BoolColumn get isDeleted => boolean().withDefault(const Constant(false))();
 
-  DateTimeColumn get updatedAt =>
-      dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 }
