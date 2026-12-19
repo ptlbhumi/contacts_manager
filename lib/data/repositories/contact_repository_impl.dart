@@ -30,9 +30,8 @@ Future<List<Contact>> getContacts({
     }
 
     return localDataSource.getContacts();
-  }  catch (error, stackTrace) {
-  print('CONTACT LOADING ERROR: $error');
-  print(stackTrace);
+  }  catch (error) {
+
 
   return localDataSource.getContacts();
 }
