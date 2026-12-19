@@ -1,4 +1,3 @@
-
 import 'package:drift/drift.dart';
 
 import 'app_database.dart';
@@ -16,27 +15,35 @@ class ContactsDao extends DatabaseAccessor<AppDatabase>
   }
 
   Future<Contact?> getContactByRemoteId(int remoteId) {
-  return (select(contacts)
-        ..where((table) => table.remoteId.equals(remoteId)))
-      .getSingleOrNull();
-}
+    return (select(
+      contacts,
+    )..where((table) => table.remoteId.equals(remoteId))).getSingleOrNull();
+  }
 
   Future<void> insertContact(ContactsCompanion contact) {
     return into(contacts).insert(contact);
   }
 
-  Future<bool> updateContact(
-    int id,
-    ContactsCompanion contact,
-  ) {
+  Future<bool> updateContact(int id, ContactsCompanion contact) {
     return (update(contacts)..where((table) => table.id.equals(id)))
         .write(contact)
         .then((rowsUpdated) => rowsUpdated > 0);
   }
 
   Future<int> deleteContact(int id) {
-  return (delete(contacts)..where((table) => table.id.equals(id)))
-      .go();
-}
+    return (delete(contacts)..where((table) => table.id.equals(id))).go();
+  }
 
+  Future<List<Contact>> searchContacts(String query) {
+    final search = '%${query.toLowerCase()}%';
+
+    return (select(contacts)..where(
+          (table) =>
+              table.isDeleted.equals(false) &
+              (table.firstName.lower().like(search) |
+                  table.lastName.lower().like(search) |
+                  table.email.lower().like(search)),
+        ))
+        .get();
+  }
 }
