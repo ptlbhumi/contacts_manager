@@ -7,6 +7,8 @@ abstract class ContactRepository {
 
   Future<void> saveContact(Contact contact);
 
+  Future<void> updateContact(Contact contact);
+
   Future<void> deleteContact(int id);
 
   Future<List<Contact>> searchContacts(String query);

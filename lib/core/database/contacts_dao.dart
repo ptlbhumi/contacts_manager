@@ -46,4 +46,27 @@ class ContactsDao extends DatabaseAccessor<AppDatabase>
         ))
         .get();
   }
+
+  Future<List<Contact>> getPendingContacts() {
+    return (select(
+      contacts,
+    )..where((table) => table.syncStatus.isIn(['pending', 'failed']))).get();
+  }
+
+  Future<void> markAsSynced(int id, int remoteId) async {
+    await updateContact(
+      id,
+      ContactsCompanion(
+        remoteId: Value(remoteId),
+        syncStatus: const Value('synced'),
+      ),
+    );
+  }
+
+  Future<void> markAsFailed(int id) async {
+    await updateContact(
+      id,
+      const ContactsCompanion(syncStatus: Value('failed')),
+    );
+  }
 }

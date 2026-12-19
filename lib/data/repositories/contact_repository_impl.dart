@@ -59,6 +59,20 @@ class ContactRepositoryImpl implements ContactRepository {
   }
 
   @override
+  Future<void> updateContact(Contact contact) async {
+    final model = ContactModel(
+      id: contact.id,
+      firstName: contact.firstName,
+      lastName: contact.lastName,
+      email: contact.email,
+      phone: contact.phone,
+      image: contact.image,
+    );
+
+    await localDataSource.updateContact(model);
+  }
+
+  @override
   Future<void> deleteContact(int id) async {
     await localDataSource.deleteContact(id);
   }

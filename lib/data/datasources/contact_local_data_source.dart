@@ -30,12 +30,12 @@ class ContactLocalDataSource {
   Future<void> saveContact(ContactModel contact) {
     return dao.insertContact(
       ContactsCompanion.insert(
-        remoteId: Value(contact.id),
         firstName: contact.firstName,
         lastName: contact.lastName,
         email: contact.email,
         phone: contact.phone,
         image: Value(contact.image),
+        syncStatus: const Value('pending'),
       ),
     );
   }
