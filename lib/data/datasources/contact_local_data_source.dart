@@ -41,6 +41,29 @@ class ContactLocalDataSource {
     );
   }
 
+  Future<void> saveRemoteContact(ContactModel contact) async {
+  final existingContact =
+      await dao.getContactByRemoteId(contact.id);
+
+  final companion = ContactsCompanion(
+    remoteId: Value(contact.id),
+    firstName: Value(contact.firstName),
+    lastName: Value(contact.lastName),
+    email: Value(contact.email),
+    phone: Value(contact.phone),
+    image: Value(contact.image),
+    syncStatus: const Value('synced'),
+    isDeleted: const Value(false),
+    updatedAt: Value(DateTime.now()),
+  );
+
+  if (existingContact != null) {
+    await dao.updateContact(existingContact.id, companion);
+  } else {
+    await dao.insertContact(companion);
+  }
+}
+
   Future<void> updateContact(ContactModel contact) async {
   final contacts = await dao.getAllContacts();
 

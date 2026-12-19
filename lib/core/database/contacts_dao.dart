@@ -15,6 +15,12 @@ class ContactsDao extends DatabaseAccessor<AppDatabase>
     return select(contacts).get();
   }
 
+  Future<Contact?> getContactByRemoteId(int remoteId) {
+  return (select(contacts)
+        ..where((table) => table.remoteId.equals(remoteId)))
+      .getSingleOrNull();
+}
+
   Future<void> insertContact(ContactsCompanion contact) {
     return into(contacts).insert(contact);
   }
